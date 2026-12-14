@@ -11,6 +11,21 @@ export default function StepsDemo() {
     const [payment, setPayment] = useState('');
     const [email, setEmail] = useState('');
 
+
+    const testSteps: Step[] = [
+        {
+            title: "Start",
+            content: <Text>Welcome!</Text>
+        },
+        {
+            title: "Details",
+            content: <Text>Enter your details.</Text>
+        },
+        {
+            title: "Done",
+            content: <Text>Confirm your details.</Text>
+        }
+    ];
     const steps: Step[] = [
         {
             title: "Information",
@@ -109,7 +124,7 @@ export default function StepsDemo() {
     ];
     return (
         <View>
-            <StepsLeft
+            {/* <StepsLeft
                 steps={steps}
                 onStepChange={(step) => {
                     console.log("Current step:", step);
@@ -119,7 +134,29 @@ export default function StepsDemo() {
                     setIsFinished(true);
                     console.log("All steps completed!");
                 }}
+            /> */}
+            <StepsLeft
+                steps={testSteps}
+
+                activeColor="#9333EA"
+                completedColor="#EC4899"
+                inactiveColor="#E5E7EB"
+
+                nextLabel="Continue"
+                backLabel="Previous"
+                finishLabel="Confirm"
+
+                onStepChange={(step) => {
+                    console.log("Current step:", step);
+                    setIsFinished(false);
+                }}
+
+                onComplete={() => {
+                    setIsFinished(true);
+                    console.log("All steps completed!");
+                }}
             />
+
             {isFinished && (
                 <Text style={{
                     color: "green",

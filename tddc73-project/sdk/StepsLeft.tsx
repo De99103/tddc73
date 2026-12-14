@@ -120,11 +120,20 @@ export default function StepsLeft({
             {steps[currentStep].content}
 
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 20, marginLeft: 20, marginRight: 20 }}>
-                <Pressable onPress={handleBack} disabled={isFirstStep}>
-                    <Text>{backLabel}</Text>
+                <Pressable
+                    onPress={handleBack}
+                    disabled={isFirstStep}
+                >
+                    <Text style={{
+                        color: isFirstStep ? "#9CA3AF" : "#2563EB",
+                        fontWeight: "bold"
+                    }}>
+                        {backLabel}
+                    </Text>
                 </Pressable>
+                
                 <Pressable onPress={handleNext} >
-                    <Text>{isLastStep? finishLabel: nextLabel}</Text>
+                    <Text>{isLastStep ? finishLabel : nextLabel}</Text>
                 </Pressable>
             </View>
         </View>
