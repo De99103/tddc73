@@ -90,4 +90,4 @@ app.*.map.json
 *.log
 *.tmp
 *.bak
-*.orig
+*.orig.claude/
